@@ -46,6 +46,13 @@ e o global. Aqui fica só o que difere. Base: `tempest-common`; o molde é o
   responde o contrato do router por `httpx.MockTransport`; o `RemoteHostBridge`
   contra o agente FastAPI de verdade é testado no SDK. Mudou rota, envelope ou
   cabeçalho do router lá, mude o dublê aqui.
+- **A suíte não alcança o Windows.** `tests/conftest.py` tira `/mnt/` do `PATH`
+  e põe substitutos (saída 99) no lugar dos quatro executáveis que o pacote
+  chama; um deles é o `shutdown.exe`, que desliga a máquina de quem roda. Guard:
+  `tests/test_windows_isolation.py`. Ponto cego: executável chamado pelo caminho
+  completo. `test_windows_live.py` só roda com
+  `TEMPEST_HOSTBRIDGE_LIVE_WINDOWS=1`; rode-o antes de mudar o que a doc afirma
+  sobre o Windows.
 - **Exemplo de doc roda de verdade** (`tests/test_docs_examples_guard.py`). Só
   o bloco que precisa de um host Windows usa
   `# docs-example: skip (needs a Windows host)`.

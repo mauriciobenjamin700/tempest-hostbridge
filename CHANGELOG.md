@@ -6,6 +6,15 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Corrigido
+
+- A suíte não alcança o Windows de quem a roda sob WSL. O `tests/conftest.py`
+  tira os discos de `/mnt/` do `PATH` e põe substitutos no lugar de
+  `shutdown.exe`, `rundll32.exe`, `powershell.exe` e `cmd.exe`, também para os
+  exemplos da documentação, que rodam em subprocesso
+  (`tests/test_windows_isolation.py`). Os testes que medem o Windows de verdade só
+  rodam com `TEMPEST_HOSTBRIDGE_LIVE_WINDOWS=1`. O pacote publicado não muda.
+
 ## [0.1.0] — 2026-12-24
 
 ### Adicionado

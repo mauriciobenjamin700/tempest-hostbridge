@@ -1,12 +1,15 @@
 """What the docs state about Windows, measured on the Windows under this WSL.
 
-Skipped anywhere else. Nothing here changes the host: it lists a folder, reads
-an environment variable and prints text.
+Skipped unless ``TEMPEST_HOSTBRIDGE_LIVE_WINDOWS=1``, and anywhere without the
+Windows interop, so that a plain ``make check`` starts no Windows program.
+Nothing here changes the host: it lists a folder, reads an environment variable
+and prints text.
 """
 
 from __future__ import annotations
 
 import base64
+import os
 import shutil
 
 import pytest
@@ -21,10 +24,15 @@ from tempest_hostbridge import (
 )
 from tempest_hostbridge.bridge import _WRITE_PAYLOAD_SCRIPT
 
-pytestmark = pytest.mark.skipif(
-    shutil.which("powershell.exe") is None or shutil.which("wslpath") is None,
-    reason="needs WSL with Windows interop",
-)
+pytestmark = [
+    pytest.mark.live_windows,
+    pytest.mark.skipif(
+        os.environ.get("TEMPEST_HOSTBRIDGE_LIVE_WINDOWS") != "1"
+        or shutil.which("powershell.exe") is None
+        or shutil.which("wslpath") is None,
+        reason="needs TEMPEST_HOSTBRIDGE_LIVE_WINDOWS=1 and WSL with Windows interop",
+    ),
+]
 
 FONTS = "/mnt/c/Windows/Fonts"
 UTF8 = "[Console]::OutputEncoding = [Text.Encoding]::UTF8; "

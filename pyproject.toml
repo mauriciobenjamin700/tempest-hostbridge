@@ -139,3 +139,6 @@ python_functions = ["test_*"]
 addopts = ["-ra", "--strict-markers", "--strict-config", "-n", "auto"]
 timeout = 300
 timeout_method = "thread"
+markers = [
+    "live_windows: runs PowerShell or cmd.exe of the Windows under this WSL",
+]
