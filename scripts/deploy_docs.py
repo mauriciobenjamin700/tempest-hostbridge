@@ -46,8 +46,9 @@ BUILD_COMMAND: tuple[str, ...] = (
 )
 """The ``make docs-build`` build, on the locked resolution with every extra.
 
-Every extra because ``mkdocstrings`` imports the modules it documents, which
-so Pillow (the ``[image]`` extra) has to be there.
+The extras keep this the environment ``make install`` syncs; the site builds
+without them too, because ``mkdocstrings`` reads the source instead of
+importing it.
 """
 
 
