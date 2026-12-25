@@ -1,0 +1,4779 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Referência: HostBridge, HostBridgeConfig e HostBridgeProtocol.">
+      
+      
+      
+        <link rel="canonical" href="https://mauriciobenjamin700.github.io/tempest-hostbridge/reference/bridge/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../remote/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="pt">
+        
+          <link rel="alternate" href="../../en/reference/bridge/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Bridge - tempest-hostbridge</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bridge" class="md-skip">
+          Ir para o conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="tempest-hostbridge" class="md-header__button md-logo" aria-label="tempest-hostbridge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            tempest-hostbridge
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bridge
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Selecione o idioma">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="pt" class="md-select__link">
+              Português (BR)
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../en/reference/bridge/" hreflang="en" class="md-select__link">
+              English (US)
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando a pesquisa
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mauriciobenjamin700/tempest-hostbridge" title="Ir ao repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-hostbridge
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="tempest-hostbridge" class="md-nav__button md-logo" aria-label="tempest-hostbridge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    tempest-hostbridge
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mauriciobenjamin700/tempest-hostbridge" title="Ir ao repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-hostbridge
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guia
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquivos e PDF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandos e energia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Erros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segurança
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../remote/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serviço em container
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../from-sdk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vindo do tempest-fastapi-sdk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referência
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Referência
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bridge
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bridge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridgebridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_hostbridge.bridge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HostBridge
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HostBridge">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.aclose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aclose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.shutdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shutdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.abort_shutdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        abort_shutdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.logoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        logoff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.host_info" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        host_info
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.run_command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.read_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.write_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        write_text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.list_dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_dir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        delete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.read_pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_pdf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.pick_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pick_file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridgeconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_hostbridge.config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridge.config.DEFAULT_MAX_FILE_READ_BYTES" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DEFAULT_MAX_FILE_READ_BYTES
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridge.config.DEFAULT_COMMAND_TIMEOUT" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DEFAULT_COMMAND_TIMEOUT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridge.config.HostBridgeConfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HostBridgeConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridgeprotocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_hostbridge.protocol
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HostBridgeProtocol
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HostBridgeProtocol">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.shutdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shutdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.abort_shutdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        abort_shutdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.logoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        logoff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.host_info" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        host_info
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.run_command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.read_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.write_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        write_text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.list_dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_dir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        delete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.read_pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_pdf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.pick_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pick_file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bridge remoto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paths-shell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caminhos e processos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Erros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridgebridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_hostbridge.bridge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HostBridge
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HostBridge">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.aclose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aclose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.shutdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shutdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.abort_shutdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        abort_shutdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.logoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        logoff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.host_info" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        host_info
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.run_command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.read_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.write_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        write_text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.list_dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_dir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        delete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.read_pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_pdf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.bridge.HostBridge.pick_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pick_file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridgeconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_hostbridge.config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridge.config.DEFAULT_MAX_FILE_READ_BYTES" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DEFAULT_MAX_FILE_READ_BYTES
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridge.config.DEFAULT_COMMAND_TIMEOUT" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DEFAULT_COMMAND_TIMEOUT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridge.config.HostBridgeConfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HostBridgeConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridgeprotocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_hostbridge.protocol
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HostBridgeProtocol
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HostBridgeProtocol">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.shutdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shutdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.abort_shutdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        abort_shutdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.logoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        logoff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.host_info" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        host_info
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.run_command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.read_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.write_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        write_text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.list_dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_dir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        delete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.read_pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_pdf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_hostbridge.protocol.HostBridgeProtocol.pick_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pick_file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="bridge">Bridge<a class="headerlink" href="#bridge" title="Permanent link">&para;</a></h1>
+<p>Gerada das docstrings (em inglês). Voltar ao <a href="../">índice da referência</a>.</p>
+<h2 id="tempest_hostbridgebridge"><code>tempest_hostbridge.bridge</code><a class="headerlink" href="#tempest_hostbridgebridge" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>The host control surface, as one object a service can hold.</p>
+<div class="highlight"><pre><span></span><code>from tempest_hostbridge import HostBridge, HostBridgeConfig
+
+bridge = HostBridge(
+    HostBridgeConfig(allowed_base_paths=("/mnt/c/Users/me/Documents",)),
+)
+info = await bridge.host_info()
+listing = await bridge.list_dir("C:\\Users\\me\\Documents")
+</code></pre></div>
+<p>Everything here reaches the host through :mod:<code>~tempest_hostbridge.shell</code>
+and everything that names a file goes through
+:mod:<code>~tempest_hostbridge.paths</code> first, so the timeout, the
+confinement and the "missing binary is not a failed command" rule hold for
+every method rather than per call site.</p>
+<p><strong>What this can do is what a shell on that machine can do.</strong> Whoever can call
+these methods can power the machine off and run arbitrary commands as the
+host user — under WSL, the Windows account of the session, whatever Linux
+account runs this process. Mount it behind real authentication, keep
+<code>allowed_base_paths</code> as narrow as the job needs, and treat the second tier —
+:meth:<code>run_command</code>,
+:meth:<code>write_text</code>, :meth:<code>delete</code>, :meth:<code>shutdown</code>, :meth:<code>restart</code>,
+:meth:<code>logoff</code> — as actions worth confirming with the person, not just
+authorizing once.</p>
+<p>Success sentences are returned in English. They are not error codes, so
+they do not pass through the message catalog; a service showing them to
+people translates them at its own edge, where it already knows the reader.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_hostbridge.bridge.HostBridge" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">HostBridge</span>
+
+
+<a href="#tempest_hostbridge.bridge.HostBridge" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Control the machine this process runs on, or the Windows host behind it.</p>
+<p>Built for the WSL case: a Linux process reaching the Windows host it
+runs under, through <code>powershell.exe</code> and the <code>/mnt</code> drive mounts. A
+call whose executable is missing raises
+:class:<code>~tempest_hostbridge.HostUnavailableError</code> instead of failing in a
+way a caller cannot tell apart from a real error; the file methods need no
+executable for a local path, so they work on any system.</p>
+<p>On Windows itself only the commands, the power actions and the picker
+work: a path with a drive letter goes through <code>wslpath</code>, which exists
+only under WSL.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.aclose" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">aclose</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.aclose" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">aclose</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Release nothing: this bridge holds no connection.</p>
+<p>Present so a service can close whichever bridge its configuration
+chose — this one or a :class:<code>~tempest_hostbridge.RemoteHostBridge</code> —
+without asking which.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.shutdown" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">shutdown</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.shutdown" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">shutdown</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">PowerActionSchema</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Schedule the host to power off.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>payload</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="PowerActionSchema (tempest_hostbridge.schemas.PowerActionSchema)" href="../schemas/#tempest_hostbridge.schemas.PowerActionSchema">PowerActionSchema</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Delay, force flag and message.
+<code>None</code> powers off immediately without forcing.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostCommandError (tempest_hostbridge.exceptions.HostCommandError)" href="../exceptions/#tempest_hostbridge.exceptions.HostCommandError">HostCommandError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>shutdown.exe</code> exits non-zero.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostUnavailableError (tempest_hostbridge.exceptions.HostUnavailableError)" href="../exceptions/#tempest_hostbridge.exceptions.HostUnavailableError">HostUnavailableError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When it is absent.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.restart" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">restart</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.restart" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">restart</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">PowerActionSchema</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Schedule the host to restart.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>payload</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="PowerActionSchema (tempest_hostbridge.schemas.PowerActionSchema)" href="../schemas/#tempest_hostbridge.schemas.PowerActionSchema">PowerActionSchema</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Delay, force flag and message.
+<code>None</code> restarts immediately without forcing.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostCommandError (tempest_hostbridge.exceptions.HostCommandError)" href="../exceptions/#tempest_hostbridge.exceptions.HostCommandError">HostCommandError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>shutdown.exe</code> exits non-zero.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostUnavailableError (tempest_hostbridge.exceptions.HostUnavailableError)" href="../exceptions/#tempest_hostbridge.exceptions.HostUnavailableError">HostUnavailableError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When it is absent.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.abort_shutdown" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">abort_shutdown</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.abort_shutdown" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">abort_shutdown</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Cancel a shutdown or restart that has not fired yet.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostCommandError (tempest_hostbridge.exceptions.HostCommandError)" href="../exceptions/#tempest_hostbridge.exceptions.HostCommandError">HostCommandError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>shutdown.exe /a</code> exits non-zero — which
+is also what "there was nothing scheduled" looks like.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostUnavailableError (tempest_hostbridge.exceptions.HostUnavailableError)" href="../exceptions/#tempest_hostbridge.exceptions.HostUnavailableError">HostUnavailableError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When it is absent.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.lock" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">lock</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.lock" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">lock</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lock the host's active session.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostCommandError (tempest_hostbridge.exceptions.HostCommandError)" href="../exceptions/#tempest_hostbridge.exceptions.HostCommandError">HostCommandError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>rundll32</code> exits non-zero.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostUnavailableError (tempest_hostbridge.exceptions.HostUnavailableError)" href="../exceptions/#tempest_hostbridge.exceptions.HostUnavailableError">HostUnavailableError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When it is absent.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.logoff" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">logoff</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.logoff" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">logoff</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Log the host's active user off, closing their session.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostCommandError (tempest_hostbridge.exceptions.HostCommandError)" href="../exceptions/#tempest_hostbridge.exceptions.HostCommandError">HostCommandError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>shutdown.exe /l</code> exits non-zero.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostUnavailableError (tempest_hostbridge.exceptions.HostUnavailableError)" href="../exceptions/#tempest_hostbridge.exceptions.HostUnavailableError">HostUnavailableError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When it is absent.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.host_info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">host_info</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.host_info" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">host_info</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">HostInfoSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Report the host's name, user, OS version and uptime.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>HostInfoSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostInfoSchema (tempest_hostbridge.schemas.HostInfoSchema)" href="../schemas/#tempest_hostbridge.schemas.HostInfoSchema">HostInfoSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The collected host information.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostCommandError (tempest_hostbridge.exceptions.HostCommandError)" href="../exceptions/#tempest_hostbridge.exceptions.HostCommandError">HostCommandError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When PowerShell fails, or answers with
+something that is not the expected JSON.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostUnavailableError (tempest_hostbridge.exceptions.HostUnavailableError)" href="../exceptions/#tempest_hostbridge.exceptions.HostUnavailableError">HostUnavailableError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When PowerShell is absent.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.run_command" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">run_command</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.run_command" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">run_command</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">CommandSchema</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CommandResultSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Run a command on the host and return everything it said.</p>
+<p>A non-zero exit is returned, not raised: the command ran, and which
+exit codes are failures is the caller's domain knowledge.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>payload</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="CommandSchema (tempest_hostbridge.schemas.CommandSchema)" href="../schemas/#tempest_hostbridge.schemas.CommandSchema">CommandSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The command, its interpreter and an
+optional timeout.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>CommandResultSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="CommandResultSchema (tempest_hostbridge.schemas.CommandResultSchema)" href="../schemas/#tempest_hostbridge.schemas.CommandResultSchema">CommandResultSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Exit status, output and duration.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostCommandTimeoutError (tempest_hostbridge.exceptions.HostCommandTimeoutError)" href="../exceptions/#tempest_hostbridge.exceptions.HostCommandTimeoutError">HostCommandTimeoutError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When it outlives its timeout.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostUnavailableError (tempest_hostbridge.exceptions.HostUnavailableError)" href="../exceptions/#tempest_hostbridge.exceptions.HostUnavailableError">HostUnavailableError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the interpreter is absent.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.read_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_text</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.read_text" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">read_text</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">raw_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">encoding</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"utf-8"</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FileContentSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read a text file from the host.</p>
+<p>Line endings come back as they are on disk, <code>\r\n</code> included.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>raw_path</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The file's path, in WSL or Windows form.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>encoding</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Encoding used to decode it.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;utf-8&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>FileContentSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="FileContentSchema (tempest_hostbridge.schemas.FileContentSchema)" href="../schemas/#tempest_hostbridge.schemas.FileContentSchema">FileContentSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The resolved path, size and decoded text.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="InvalidHostPathError (tempest_hostbridge.exceptions.InvalidHostPathError)" href="../exceptions/#tempest_hostbridge.exceptions.InvalidHostPathError">InvalidHostPathError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the path is not allowed.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostFileNotFoundError (tempest_hostbridge.exceptions.HostFileNotFoundError)" href="../exceptions/#tempest_hostbridge.exceptions.HostFileNotFoundError">HostFileNotFoundError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When there is no file there.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostFileTooLargeError (tempest_hostbridge.exceptions.HostFileTooLargeError)" href="../exceptions/#tempest_hostbridge.exceptions.HostFileTooLargeError">HostFileTooLargeError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When it is over the configured cap.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostFileDecodeError (tempest_hostbridge.exceptions.HostFileDecodeError)" href="../exceptions/#tempest_hostbridge.exceptions.HostFileDecodeError">HostFileDecodeError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the bytes do not decode — which is what
+pointing this at a PDF or an image looks like.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.write_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">write_text</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.write_text" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">write_text</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">FileWriteSchema</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Write text to a file on the host.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>payload</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FileWriteSchema (tempest_hostbridge.schemas.FileWriteSchema)" href="../schemas/#tempest_hostbridge.schemas.FileWriteSchema">FileWriteSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Path, content, encoding and whether to
+append and create parents.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="InvalidHostPathError (tempest_hostbridge.exceptions.InvalidHostPathError)" href="../exceptions/#tempest_hostbridge.exceptions.InvalidHostPathError">InvalidHostPathError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the path is not allowed, or names a
+pipe, a socket or a device.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="UnicodeEncodeError">UnicodeEncodeError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the text has a character the encoding
+lacks. The file is left as it was.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="LookupError">LookupError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the encoding does not exist.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="OSError">OSError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the write itself fails — a full disk, a read-only
+mount, a missing parent with <code>create_parents</code> off.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.list_dir" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">list_dir</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.list_dir" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">list_dir</span><span class="p">(</span><span class="n">raw_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DirectoryListingSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>List a directory on the host.</p>
+<p>An entry that cannot be stat'ed — a broken link, a file that
+disappeared mid-walk, one the host user may not see — is skipped
+rather than failing the listing.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>raw_path</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The directory's path, in WSL or Windows form.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>DirectoryListingSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="DirectoryListingSchema (tempest_hostbridge.schemas.DirectoryListingSchema)" href="../schemas/#tempest_hostbridge.schemas.DirectoryListingSchema">DirectoryListingSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Its entries, directories first and then</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="DirectoryListingSchema (tempest_hostbridge.schemas.DirectoryListingSchema)" href="../schemas/#tempest_hostbridge.schemas.DirectoryListingSchema">DirectoryListingSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>by name. An empty directory lists nothing and is not an error.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="InvalidHostPathError (tempest_hostbridge.exceptions.InvalidHostPathError)" href="../exceptions/#tempest_hostbridge.exceptions.InvalidHostPathError">InvalidHostPathError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the path is not allowed.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostFileNotFoundError (tempest_hostbridge.exceptions.HostFileNotFoundError)" href="../exceptions/#tempest_hostbridge.exceptions.HostFileNotFoundError">HostFileNotFoundError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When there is no directory there.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.delete" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">delete</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.delete" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">delete</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">FileDeleteSchema</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Delete a file, or an empty directory, on the host.</p>
+<p>A non-empty directory is <strong>not</strong> removed recursively: the call fails
+with the <code>OSError</code> the filesystem raises. Erasing a tree is not
+something to do as a side effect of a delete call.</p>
+<p>A symbolic link is removed itself, never its target. Both the target
+and the folder that holds the link must be inside an allowed base.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>payload</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FileDeleteSchema (tempest_hostbridge.schemas.FileDeleteSchema)" href="../schemas/#tempest_hostbridge.schemas.FileDeleteSchema">FileDeleteSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The path and whether a missing one is
+acceptable.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="InvalidHostPathError (tempest_hostbridge.exceptions.InvalidHostPathError)" href="../exceptions/#tempest_hostbridge.exceptions.InvalidHostPathError">InvalidHostPathError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the path is not allowed.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostFileNotFoundError (tempest_hostbridge.exceptions.HostFileNotFoundError)" href="../exceptions/#tempest_hostbridge.exceptions.HostFileNotFoundError">HostFileNotFoundError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When it does not exist and <code>missing_ok</code>
+is off.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="OSError">OSError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the directory is not empty, or the delete fails.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.read_pdf" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_pdf</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.read_pdf" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">read_pdf</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">raw_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">extractor</span><span class="p">:</span> <span class="n">PdfExtractorEnum</span> <span class="o">=</span> <span class="n">PdfExtractorEnum</span><span class="o">.</span><span class="n">TEXT</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">password</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HostPdfSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read a PDF on the host, page by page.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>raw_path</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The file's path, in WSL or Windows form.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>extractor</code>
+            </td>
+            <td>
+                  <code><span title="tempest_common.pdf.PdfExtractorEnum">PdfExtractorEnum</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>TEXT</code> for <code>pypdf</code>, <code>LAYOUT</code> for
+<code>pdfplumber</code> — which recovers columns and tables and needs
+the <code>[pdf-layout]</code> extra.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="tempest_common.pdf.PdfExtractorEnum.TEXT">TEXT</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>password</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Password for an encrypted document.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>HostPdfSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostPdfSchema (tempest_hostbridge.schemas.HostPdfSchema)" href="../schemas/#tempest_hostbridge.schemas.HostPdfSchema">HostPdfSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The path, size and one entry per page. A scanned</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostPdfSchema (tempest_hostbridge.schemas.HostPdfSchema)" href="../schemas/#tempest_hostbridge.schemas.HostPdfSchema">HostPdfSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>page comes back with empty text — there is no OCR here.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="InvalidHostPathError (tempest_hostbridge.exceptions.InvalidHostPathError)" href="../exceptions/#tempest_hostbridge.exceptions.InvalidHostPathError">InvalidHostPathError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the path is not allowed.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostFileNotFoundError (tempest_hostbridge.exceptions.HostFileNotFoundError)" href="../exceptions/#tempest_hostbridge.exceptions.HostFileNotFoundError">HostFileNotFoundError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When there is no file there.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostFileTooLargeError (tempest_hostbridge.exceptions.HostFileTooLargeError)" href="../exceptions/#tempest_hostbridge.exceptions.HostFileTooLargeError">HostFileTooLargeError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When it is over the configured cap.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code>PdfDecryptError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When it is encrypted and the password is wrong.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code>PdfExtractError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When parsing fails for another reason.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ImportError">ImportError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the extra of the chosen extractor is not
+installed. The message names it.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.bridge.HostBridge.pick_file" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">pick_file</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.bridge.HostBridge.pick_file" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">pick_file</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">FilePickSchema</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FilePickResultSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Open the host's native file-picker and return what was chosen.</p>
+<p>This blocks on a person: the dialog stays open until they choose or
+close it, bounded by <code>timeout_seconds</code>. Everything the caller
+supplies reaches the generated script through
+:func:<code>~tempest_hostbridge.shell.ps_single_quote</code>, and
+the whole script is passed base64-encoded as <code>-EncodedCommand</code> so
+no quoting survives the trip to be reinterpreted.</p>
+<p>The dialog is given a hidden, always-on-top owner window. Without an
+owner it opens behind whatever the person is looking at, and a modal
+nobody can see reads as a hang.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>payload</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FilePickSchema (tempest_hostbridge.schemas.FilePickSchema)" href="../schemas/#tempest_hostbridge.schemas.FilePickSchema">FilePickSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Title, initial directory, filter,
+multiselect and timeout.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>FilePickResultSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="FilePickResultSchema (tempest_hostbridge.schemas.FilePickResultSchema)" href="../schemas/#tempest_hostbridge.schemas.FilePickResultSchema">FilePickResultSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The chosen paths, or <code>cancelled=True</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="InvalidHostPathError (tempest_hostbridge.exceptions.InvalidHostPathError)" href="../exceptions/#tempest_hostbridge.exceptions.InvalidHostPathError">InvalidHostPathError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>initial_dir</code> is not allowed.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostCommandTimeoutError (tempest_hostbridge.exceptions.HostCommandTimeoutError)" href="../exceptions/#tempest_hostbridge.exceptions.HostCommandTimeoutError">HostCommandTimeoutError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When nobody answers in time.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostCommandError (tempest_hostbridge.exceptions.HostCommandError)" href="../exceptions/#tempest_hostbridge.exceptions.HostCommandError">HostCommandError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When PowerShell exits non-zero or answers with
+something that is not the expected JSON.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostUnavailableError (tempest_hostbridge.exceptions.HostUnavailableError)" href="../exceptions/#tempest_hostbridge.exceptions.HostUnavailableError">HostUnavailableError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When PowerShell is absent.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="tempest_hostbridgeconfig"><code>tempest_hostbridge.config</code><a class="headerlink" href="#tempest_hostbridgeconfig" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>The knobs the host bridge reads, as a plain frozen value object.</p>
+<p>It reads no environment variable: the caller builds it from whatever its
+project uses for settings (<code>tempest-fastapi-sdk</code> ships a
+<code>HostBridgeSettings</code> mixin that maps <code>HOST_*</code> onto these fields), so the
+bridge is constructible in a test, a script or a CLI as is.</p>
+<p><code>allowed_base_paths</code> has <strong>no permissive default</strong>. An empty tuple denies
+every path, which is the safe direction to fail: a bridge that can run
+PowerShell should not also be able to read anything on the disk because
+nobody remembered to configure it.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_hostbridge.config.DEFAULT_MAX_FILE_READ_BYTES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DEFAULT_MAX_FILE_READ_BYTES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.config.DEFAULT_MAX_FILE_READ_BYTES" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">DEFAULT_MAX_FILE_READ_BYTES</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ceiling for a single text or PDF read, in bytes.</p>
+<p>Ported from the <code>windows-bridge-api</code> service this package replaced. It is a
+text reader: 10 MiB of text is already far past what a caller can use, and
+the cap is what keeps one request from pinning the process's memory.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_hostbridge.config.DEFAULT_COMMAND_TIMEOUT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DEFAULT_COMMAND_TIMEOUT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.config.DEFAULT_COMMAND_TIMEOUT" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">DEFAULT_COMMAND_TIMEOUT</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Seconds a host command may run before it is killed.</p>
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_hostbridge.config.HostBridgeConfig" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">HostBridgeConfig</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.config.HostBridgeConfig" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Configuration for a :class:<code>~tempest_hostbridge.HostBridge</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_hostbridge.config.HostBridgeConfig.allowed_base_paths">allowed_base_paths</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Directories the file surface may
+touch. A resolved path outside every one of them is refused. Empty
+(the default) denies everything. One string instead of a tuple,
+and an empty entry, are refused: both would allow more than they
+name.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_hostbridge.config.HostBridgeConfig.powershell_binary">powershell_binary</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Executable used for PowerShell commands.
+<code>"powershell.exe"</code> from WSL; <code>"pwsh"</code> on a non-Windows host
+that has PowerShell Core.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_hostbridge.config.HostBridgeConfig.cmd_binary">cmd_binary</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Executable used for <code>cmd</code> commands.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_hostbridge.config.HostBridgeConfig.default_command_timeout">default_command_timeout</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Seconds a command may run when the
+caller does not pass its own timeout. At least 1; no ceiling.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_hostbridge.config.HostBridgeConfig.max_file_read_bytes">max_file_read_bytes</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ceiling for a single read. At least 1.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="tempest_hostbridgeprotocol"><code>tempest_hostbridge.protocol</code><a class="headerlink" href="#tempest_hostbridgeprotocol" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>The surface every host bridge offers, whatever carries the call.</p>
+<p>:class:<code>~tempest_hostbridge.HostBridge</code> acts on the machine the
+process runs on; :class:<code>~tempest_hostbridge.RemoteHostBridge</code>
+forwards the same calls over HTTP to an agent on another machine — the host
+a container runs on, typically. Code that only needs <em>a</em> bridge (the router,
+a chat tool, a script) is typed against this protocol and accepts both.</p>
+<p>Required parameters are positional-only, so a test double may name them as
+it likes; optional ones stay keyword-capable, which is how every caller
+passes them.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_hostbridge.protocol.HostBridgeProtocol" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">HostBridgeProtocol</span>
+
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="typing.Protocol">Protocol</span></code></p>
+
+
+
+        <p>What a host bridge does: power, files, PDFs and commands.</p>
+<p>A failure the bridge names is the same exception class whichever
+implementation answers, so a caller handles it once. What the operating
+system raises on its own — an <code>OSError</code> for a full disk or a folder
+without permission — comes through from the local bridge and arrives as
+:class:<code>~tempest_hostbridge.HostBridgeRemoteError</code> from the remote one.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.protocol.HostBridgeProtocol.shutdown" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">shutdown</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol.shutdown" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">shutdown</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">PowerActionSchema</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Schedule the host to power off.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>payload</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="PowerActionSchema (tempest_hostbridge.schemas.PowerActionSchema)" href="../schemas/#tempest_hostbridge.schemas.PowerActionSchema">PowerActionSchema</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Delay, force flag and message.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.protocol.HostBridgeProtocol.restart" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">restart</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol.restart" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">restart</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">PowerActionSchema</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Schedule the host to restart.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>payload</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="PowerActionSchema (tempest_hostbridge.schemas.PowerActionSchema)" href="../schemas/#tempest_hostbridge.schemas.PowerActionSchema">PowerActionSchema</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Delay, force flag and message.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.protocol.HostBridgeProtocol.abort_shutdown" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">abort_shutdown</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol.abort_shutdown" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">abort_shutdown</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Cancel a shutdown or restart that has not fired yet.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.protocol.HostBridgeProtocol.lock" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">lock</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol.lock" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">lock</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lock the host's active session.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.protocol.HostBridgeProtocol.logoff" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">logoff</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol.logoff" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">logoff</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Log the host's active user off.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.protocol.HostBridgeProtocol.host_info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">host_info</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol.host_info" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">host_info</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">HostInfoSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Report the host's name, user, OS version and uptime.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>HostInfoSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostInfoSchema (tempest_hostbridge.schemas.HostInfoSchema)" href="../schemas/#tempest_hostbridge.schemas.HostInfoSchema">HostInfoSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The collected host information.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.protocol.HostBridgeProtocol.run_command" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">run_command</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol.run_command" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">run_command</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">CommandSchema</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CommandResultSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Run a command on the host and return everything it said.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>payload</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="CommandSchema (tempest_hostbridge.schemas.CommandSchema)" href="../schemas/#tempest_hostbridge.schemas.CommandSchema">CommandSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The command, its interpreter and timeout.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>CommandResultSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="CommandResultSchema (tempest_hostbridge.schemas.CommandResultSchema)" href="../schemas/#tempest_hostbridge.schemas.CommandResultSchema">CommandResultSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Exit status, output and duration.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.protocol.HostBridgeProtocol.read_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_text</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol.read_text" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">read_text</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">raw_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="n">encoding</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"utf-8"</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FileContentSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read a text file from the host.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>raw_path</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The file's path, in WSL or Windows form.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>encoding</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Encoding used to decode it.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;utf-8&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>FileContentSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="FileContentSchema (tempest_hostbridge.schemas.FileContentSchema)" href="../schemas/#tempest_hostbridge.schemas.FileContentSchema">FileContentSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The resolved path, size and decoded text.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.protocol.HostBridgeProtocol.write_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">write_text</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol.write_text" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">write_text</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">FileWriteSchema</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Write text to a file on the host.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>payload</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FileWriteSchema (tempest_hostbridge.schemas.FileWriteSchema)" href="../schemas/#tempest_hostbridge.schemas.FileWriteSchema">FileWriteSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Path, content and write options.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.protocol.HostBridgeProtocol.list_dir" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">list_dir</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol.list_dir" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">list_dir</span><span class="p">(</span><span class="n">raw_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DirectoryListingSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>List a directory on the host.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>raw_path</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The directory's path, in WSL or Windows form.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>DirectoryListingSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="DirectoryListingSchema (tempest_hostbridge.schemas.DirectoryListingSchema)" href="../schemas/#tempest_hostbridge.schemas.DirectoryListingSchema">DirectoryListingSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Its entries.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.protocol.HostBridgeProtocol.delete" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">delete</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol.delete" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">delete</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">FileDeleteSchema</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Delete a file, or an empty directory, on the host.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>payload</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FileDeleteSchema (tempest_hostbridge.schemas.FileDeleteSchema)" href="../schemas/#tempest_hostbridge.schemas.FileDeleteSchema">FileDeleteSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The path and whether a missing one is
+acceptable.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A confirmation sentence.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.protocol.HostBridgeProtocol.read_pdf" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_pdf</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol.read_pdf" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">read_pdf</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">raw_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="o">/</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">extractor</span><span class="p">:</span> <span class="n">PdfExtractorEnum</span> <span class="o">=</span> <span class="n">PdfExtractorEnum</span><span class="o">.</span><span class="n">TEXT</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">password</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HostPdfSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read a PDF on the host, page by page.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>raw_path</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The file's path, in WSL or Windows form.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>extractor</code>
+            </td>
+            <td>
+                  <code><span title="tempest_common.pdf.PdfExtractorEnum">PdfExtractorEnum</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Which extractor reads it.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="tempest_common.pdf.PdfExtractorEnum.TEXT">TEXT</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>password</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Password for an encrypted document.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>HostPdfSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="HostPdfSchema (tempest_hostbridge.schemas.HostPdfSchema)" href="../schemas/#tempest_hostbridge.schemas.HostPdfSchema">HostPdfSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The path, size and one entry per page.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_hostbridge.protocol.HostBridgeProtocol.pick_file" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">pick_file</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_hostbridge.protocol.HostBridgeProtocol.pick_file" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">pick_file</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">FilePickSchema</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FilePickResultSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Open the host's native file-picker and return what was chosen.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>payload</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FilePickSchema (tempest_hostbridge.schemas.FilePickSchema)" href="../schemas/#tempest_hostbridge.schemas.FilePickSchema">FilePickSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Title, start directory, filter and wait.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>FilePickResultSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="FilePickResultSchema (tempest_hostbridge.schemas.FilePickResultSchema)" href="../schemas/#tempest_hostbridge.schemas.FilePickResultSchema">FilePickResultSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the person chose, or that they cancelled.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar ao topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Índice">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Índice
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../remote/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Bridge remoto">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Bridge remoto
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Mauricio Benjamin — MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.top", "navigation.tracking", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
